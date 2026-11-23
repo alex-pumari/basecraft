@@ -131,4 +131,55 @@ describe("object-combined-validations", () => {
       });
     });
   });
+
+  describe("strict and non-empty", () => {
+    test("should reject all objects when non-empty is applied to an empty strict schema", () => {
+      const validator = object({}).strict().nonEmpty().isValid;
+
+      const invalidValues = [
+        {},
+        { name: undefined },
+        { name: null },
+        { name: "first-example" },
+        { name: 25 },
+        { active: true },
+      ];
+
+      invalidValues.forEach((value) => {
+        expect(validator(value)).toBe(false);
+      });
+    });
+
+    test("should validate objects containing at least one defined optional property without additional properties", () => {
+      const validator = object({
+        name: string().optional(),
+        age: number().optional(),
+      })
+        .strict()
+        .nonEmpty().isValid;
+
+      const validValues = [
+        { name: "first-example" },
+        { age: 25 },
+        { name: "first-example", age: 25 },
+      ];
+
+      const invalidValues = [
+        {},
+        { name: undefined },
+        { name: "first-example", active: true },
+        { age: 25, metadata: { source: "test-example" } },
+        { name: "first-example", age: 25, active: undefined },
+        { name: "first-example", active: undefined },
+      ];
+
+      validValues.forEach((value) => {
+        expect(validator(value)).toBe(true);
+      });
+
+      invalidValues.forEach((value) => {
+        expect(validator(value)).toBe(false);
+      });
+    });
+  });
 });

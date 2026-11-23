@@ -9,6 +9,15 @@ function strictRule(keys: readonly string[]): ObjectRule {
   return (value) => Object.keys(value).every((key) => keys.includes(key));
 }
 
+function nonEmptyRule(keys: readonly string[]): ObjectRule {
+  return (value) => {
+    const allObjectKeys = Object.keys(value);
+    const relevantKeys = keys.length > 0 ? keys : allObjectKeys;
+
+    return relevantKeys.some((key) => value[key] !== undefined);
+  };
+}
+
 function createObjectSchema<ObjectType extends object>(
   shape: Shape<ObjectType>,
   rules: readonly ObjectRule[] = [],
@@ -35,6 +44,7 @@ function createObjectSchema<ObjectType extends object>(
       return matchesShape && passesAllRules(record, rules);
     },
     strict: () => createSchemaWithRule(strictRule(keys)),
+    nonEmpty: () => createSchemaWithRule(nonEmptyRule(keys)),
     optional: () => createOptionalSchema(schema),
   };
 
