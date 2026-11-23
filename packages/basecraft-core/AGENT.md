@@ -7,7 +7,7 @@
 - Leyendo solamente el testcase, se debe entender qué y cómo se está testeando.
     - Los mocks deben configurarse en el Arrange de cada testcase.
     - Los datos de los mocks deben ser coherentes entre sí (ej.: el total debe coincidir con la suma de los precios de los productos).
-- Los nombres de los testcases deben expresar la intención, no la implementación.
+- Los nombres de los testcases deben expresar la intención, no la implementación. No debe aparecer implementaciones como: `null`, `true`, `AuthorizationError` o `undefined`.
 - Los nombres de los testcases deben comenzar con `should...`.
 - Prohibido usar strings hardcodeados con mayúsculas (ej.: `"Juan"`).
 - Un `describe` raíz con el nombre del archivo sin extensión (ej.: `create-result.core.ts` → `create-result`).
