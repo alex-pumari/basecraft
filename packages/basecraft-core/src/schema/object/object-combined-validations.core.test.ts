@@ -6,61 +6,63 @@ import { object } from "./object.core.js";
 import { boolean } from "../boolean/boolean.core.js";
 
 describe("object-combined-validations", () => {
-  test("should accept objects whose properties satisfy all their schemas", () => {
-    const validator = object({
-      name: string(),
-      age: number(),
-      active: boolean(),
-      tags: array(string()),
-    }).isValid;
+  describe("basic validations", () => {
+    test("should accept objects whose properties satisfy all their schemas", () => {
+      const validator = object({
+        name: string(),
+        age: number(),
+        active: boolean(),
+        tags: array(string()),
+      }).isValid;
 
-    expect(
-      validator({
-        name: "first-example",
-        age: 25,
-        active: true,
-        tags: ["first-tag", "second-tag"],
-      }),
-    ).toBe(true);
-  });
+      expect(
+        validator({
+          name: "first-example",
+          age: 25,
+          active: true,
+          tags: ["first-tag", "second-tag"],
+        }),
+      ).toBe(true);
+    });
 
-  test("should reject objects when any property violates its schema", () => {
-    const validator = object({
-      name: string(),
-      age: number(),
-      active: boolean(),
-      tags: array(string()),
-    }).isValid;
+    test("should reject objects when any property violates its schema", () => {
+      const validator = object({
+        name: string(),
+        age: number(),
+        active: boolean(),
+        tags: array(string()),
+      }).isValid;
 
-    const invalidValues = [
-      {
-        name: 1,
-        age: 25,
-        active: true,
-        tags: ["first-tag"],
-      },
-      {
-        name: "first-example",
-        age: "25",
-        active: true,
-        tags: ["first-tag"],
-      },
-      {
-        name: "first-example",
-        age: 25,
-        active: "true",
-        tags: ["first-tag"],
-      },
-      {
-        name: "first-example",
-        age: 25,
-        active: true,
-        tags: [1],
-      },
-    ];
+      const invalidValues = [
+        {
+          name: 1,
+          age: 25,
+          active: true,
+          tags: ["first-tag"],
+        },
+        {
+          name: "first-example",
+          age: "25",
+          active: true,
+          tags: ["first-tag"],
+        },
+        {
+          name: "first-example",
+          age: 25,
+          active: "true",
+          tags: ["first-tag"],
+        },
+        {
+          name: "first-example",
+          age: 25,
+          active: true,
+          tags: [1],
+        },
+      ];
 
-    invalidValues.forEach((value) => {
-      expect(validator(value)).toBe(false);
+      invalidValues.forEach((value) => {
+        expect(validator(value)).toBe(false);
+      });
     });
   });
 
@@ -159,8 +161,9 @@ describe("object-combined-validations", () => {
         .nonEmpty().isValid;
 
       const validValues = [
-        { name: "first-example" },
         { age: 25 },
+        { age: 25, name: undefined },
+        { name: "first-example" },
         { name: "first-example", age: 25 },
       ];
 
@@ -179,6 +182,25 @@ describe("object-combined-validations", () => {
 
       invalidValues.forEach((value) => {
         expect(validator(value)).toBe(false);
+      });
+    });
+  });
+
+  describe("strict with optional properties", () => {
+    const validator = object({
+      name: string().optional(),
+      age: number(),
+    }).strict().isValid;
+
+    test("should accept objects when optional properties are omitted or valid", () => {
+      const validValues = [
+        { age: 25 },
+        { name: "first-example", age: 25 },
+        { name: undefined, age: 25 },
+      ];
+
+      validValues.forEach((value) => {
+        expect(validator(value)).toBe(true);
       });
     });
   });

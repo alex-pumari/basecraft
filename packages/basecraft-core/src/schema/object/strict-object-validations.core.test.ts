@@ -4,6 +4,28 @@ import { number } from "../number/number.core.js";
 import { object } from "./object.core.js";
 
 describe("strict-object-validations", () => {
+  test("should accept empty objects when the schema has no declared properties", () => {
+    const validator = object({}).strict().isValid;
+
+    expect(validator({})).toBe(true);
+  });
+
+  test("should reject objects containing additional properties when the schema has no declared properties", () => {
+    const validator = object({}).strict().isValid;
+
+    const invalidValues = [
+      { name: undefined },
+      { name: null },
+      { name: "first-example" },
+      { name: 25 },
+      { active: true },
+    ];
+
+    invalidValues.forEach((value) => {
+      expect(validator(value)).toBe(false);
+    });
+  });
+
   test("should accept objects containing exactly the required properties", () => {
     const validator = object({
       name: string(),
@@ -27,8 +49,10 @@ describe("strict-object-validations", () => {
     }).strict().isValid;
 
     const invalidValues = [
-      { name: "first-example", age: 25, active: true },
-      { name: "second-example", age: 30, email: "test@example.com" },
+      { name: "john", age: 25, active: true },
+      { name: "john", age: 30, email: "test@example.com" },
+      { name: "john", age: 25, extra: undefined },
+      { name: "john", age: 25, extra: null },
       {
         name: "third-example",
         age: 35,
