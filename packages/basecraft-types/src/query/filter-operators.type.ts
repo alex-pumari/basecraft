@@ -1,6 +1,6 @@
-import { RequireAtLeastOne } from "../util/require-at-least-one.type.js";
+import { NonEmpty } from "../util/non-empty.type.js";
 
-export type FilterOperators<Value> = RequireAtLeastOne<{
+export type FilterOperators<Value> = NonEmpty<{
   eq?: Value;
   ne?: Value;
   in?: Value[];
