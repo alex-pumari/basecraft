@@ -48,7 +48,7 @@ function createNumberSchema(rules: readonly NumberRule[] = []): NumberSchema {
     createNumberSchema(appendRule(rules, rule));
 
   const schema: NumberSchema = {
-    _brand: "NUMBER",
+    _kind: "NUMBER",
     isValid: (input: unknown): input is number =>
       isFiniteNumber(input) && passesAllRules(input, rules),
     int: () => createSchemaWithRule(integerRule()),

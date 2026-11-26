@@ -1,7 +1,7 @@
 import { BaseSchema } from "./base-schema.type.js";
 import { OptionalSchema } from "./optional-schema.type.js";
 
-export interface StringSchema extends BaseSchema<string> {
+export interface StringSchema extends BaseSchema<string, "STRING"> {
   contains(substring: string): StringSchema;
   email(): StringSchema;
   in(values: readonly [string, ...string[]]): StringSchema;

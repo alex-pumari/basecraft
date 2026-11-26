@@ -1,7 +1,7 @@
 import { BaseSchema } from "./base-schema.type.js";
 import { OptionalSchema } from "./optional-schema.type.js";
 
-export interface NumberSchema extends BaseSchema<number> {
+export interface NumberSchema extends BaseSchema<number, "NUMBER"> {
   int(): NumberSchema;
   positive(): NumberSchema;
   negative(): NumberSchema;

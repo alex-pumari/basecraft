@@ -19,7 +19,7 @@ function createStringSchema(rules: readonly StringRule[] = []): StringSchema {
     createStringSchema(appendRule(rules, rule));
 
   const schema: StringSchema = {
-    _brand: "STRING",
+    _kind: "STRING",
     isValid: (input: unknown): input is string =>
       isString(input) && passesAllRules(input, rules),
     contains: (substring) => createSchemaWithRule(containsRule(substring)),

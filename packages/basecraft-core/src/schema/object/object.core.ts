@@ -1,4 +1,4 @@
-import { BaseSchema, ObjectSchema, Shape, Brand } from "@basecraft/types";
+import { BaseSchema, ObjectSchema, Shape } from "@basecraft/types";
 import { createOptionalSchema } from "../create-optional-schema.core.js";
 import { passesAllRules } from "../../util/passes-all-rules.core.js";
 import { appendRule } from "../../util/append-rule.core.js";
@@ -30,7 +30,7 @@ function createObjectSchema<ObjectType extends object>(
 
   const schema: ObjectSchema<ObjectType> = {
     ...shape,
-    _brand: "OBJECT" as Brand<ObjectType>,
+    _kind: "OBJECT",
     isValid: (input: unknown): input is ObjectType => {
       if (typeof input !== "object" || input === null || Array.isArray(input)) {
         return false;

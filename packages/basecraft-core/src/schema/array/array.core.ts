@@ -20,7 +20,7 @@ function createArraySchema<ItemType>(
     createArraySchema<ItemType>(itemSchema, appendRule(rules, rule));
 
   const schema: ArraySchema<ItemType> = {
-    _brand: "ARRAY",
+    _kind: "ARRAY",
     isValid: (input: unknown): input is ItemType[] =>
       Array.isArray(input) &&
       (itemSchema === undefined ||

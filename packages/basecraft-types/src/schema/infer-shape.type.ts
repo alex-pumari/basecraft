@@ -1,7 +1,7 @@
 import { InferSchema } from "./infer-schema.type.js";
 
 type OptionalSchemaMarker = {
-  readonly _optional: true;
+  readonly _kind: "OPTIONAL";
 };
 
 type OptionalKeys<Shape> = {

@@ -13,7 +13,7 @@ function createBooleanSchema(
     createBooleanSchema(appendRule(rules, rule));
 
   const schema: BooleanSchema = {
-    _brand: "BOOLEAN",
+    _kind: "BOOLEAN",
     isValid: (input: unknown): input is boolean =>
       typeof input === "boolean" && passesAllRules(input, rules),
     equal: (target) => createSchemaWithRule(equalToRule(target)),
