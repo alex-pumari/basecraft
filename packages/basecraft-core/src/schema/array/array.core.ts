@@ -13,7 +13,7 @@ function containsRule(item: unknown): ArrayRule {
 }
 
 function createArraySchema<ItemType>(
-  itemSchema: BaseSchema<any> | undefined,
+  itemSchema: BaseSchema<unknown> | undefined,
   rules: readonly ArrayRule[] = [],
 ): ArraySchema<ItemType> {
   const createSchemaWithRule = (rule: ArrayRule) =>
@@ -36,11 +36,11 @@ function createArraySchema<ItemType>(
 }
 
 export function array(): ArraySchema<unknown>;
-export function array<ItemSchema extends BaseSchema<any>>(
+export function array<ItemSchema extends BaseSchema<unknown>>(
   itemSchema: ItemSchema,
 ): ArraySchema<InferSchema<ItemSchema>>;
-export function array<ItemSchema extends BaseSchema<any>>(
+export function array<ItemSchema extends BaseSchema<unknown>>(
   itemSchema?: ItemSchema,
 ) {
-  return createArraySchema(itemSchema);
+  return createArraySchema<InferSchema<ItemSchema>>(itemSchema);
 }

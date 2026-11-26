@@ -23,7 +23,7 @@ function createObjectSchema<ObjectType extends object>(
   rules: readonly ObjectRule[] = [],
 ): ObjectSchema<ObjectType> {
   const keys = Object.keys(shape);
-  const fields = shape as unknown as Record<string, BaseSchema<any>>;
+  const fields = shape as unknown as Record<string, BaseSchema<unknown>>;
 
   const createSchemaWithRule = (rule: ObjectRule) =>
     createObjectSchema(shape, appendRule(rules, rule));
