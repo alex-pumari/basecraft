@@ -7,6 +7,7 @@ export * from "./number-schema.type.js";
 export * from "./object-schema.type.js";
 export * from "./optional-schema.type.js";
 export * from "./string-schema.type.js";
+export * from "./union-schema.type.js";
 export * from "./base-schema.type.js";
 export * from "./schema.type.js";
 export * from "./shape.type.js";
