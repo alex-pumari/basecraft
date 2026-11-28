@@ -218,10 +218,7 @@ describe("union-combined-validations", () => {
         object({ age: number() }).strict(),
       ]).isValid;
 
-      const validValues = [
-        { name: "first-example" },
-        { age: 25 },
-      ];
+      const validValues = [{ name: "first-example" }, { age: 25 }];
 
       const invalidValues = [
         { name: "first-example", age: 25 },
@@ -252,11 +249,7 @@ describe("union-combined-validations", () => {
         { name: "first-example", age: 25 },
       ];
 
-      const invalidValues = [
-        { name: 1 },
-        { name: null },
-        { name: "" },
-      ];
+      const invalidValues = [{ name: 1 }, { name: null }, { name: "" }];
 
       validValues.forEach((value) => {
         expect(validator(value)).toBe(true);
@@ -273,16 +266,9 @@ describe("union-combined-validations", () => {
         object({ name: string().optional() }),
       ]).isValid;
 
-      const validValues = [
-        {},
-        { name: undefined },
-        { name: "first-example" },
-      ];
+      const validValues = [{}, { name: undefined }, { name: "first-example" }];
 
-      const invalidValues = [
-        { name: null },
-        { name: 25 },
-      ];
+      const invalidValues = [{ name: null }, { name: 25 }];
 
       validValues.forEach((value) => {
         expect(validator(value)).toBe(true);
@@ -329,11 +315,13 @@ describe("union-combined-validations", () => {
         [{ type: "exercise", durationSeconds: 60 }],
         [{ type: "rest", requirements: ["first-requirement"] }],
         [{ type: "unknown" }],
-        [{
-          type: "exercise",
-          requirements: ["first-requirement"],
-          durationSeconds: "invalid",
-        }],
+        [
+          {
+            type: "exercise",
+            requirements: ["first-requirement"],
+            durationSeconds: "invalid",
+          },
+        ],
         [{ type: "", requirements: ["first-requirement"] }],
         [{ type: "exercise", requirements: [] }],
       ];
