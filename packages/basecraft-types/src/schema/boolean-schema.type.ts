@@ -1,7 +1,7 @@
-import { BaseSchema } from "./base-schema.type.js";
+import { BaseSchema, SchemaKind } from "./base-schema.type.js";
 import { OptionalSchema } from "./optional-schema.type.js";
 
-export interface BooleanSchema extends BaseSchema<boolean, "BOOLEAN"> {
+export interface BooleanSchema extends BaseSchema<boolean, SchemaKind.Boolean> {
   equal(target: boolean): BooleanSchema;
-  optional(): OptionalSchema<boolean>;
+  optional(): OptionalSchema<boolean, SchemaKind.Boolean>;
 }
