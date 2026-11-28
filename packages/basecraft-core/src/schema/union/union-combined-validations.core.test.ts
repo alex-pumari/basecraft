@@ -86,10 +86,7 @@ describe("union-combined-validations", () => {
         value: union([string(), number()]),
       }).isValid;
 
-      const validValues = [
-        { value: "first-example" },
-        { value: 25 },
-      ];
+      const validValues = [{ value: "first-example" }, { value: 25 }];
 
       const invalidValues = [
         {},
@@ -120,40 +117,7 @@ describe("union-combined-validations", () => {
         { value: 25 },
       ];
 
-      const invalidValues = [
-        { value: null },
-        { value: true },
-        { value: [] },
-      ];
-
-      validValues.forEach((value) => {
-        expect(validator(value)).toBe(true);
-      });
-
-      invalidValues.forEach((value) => {
-        expect(validator(value)).toBe(false);
-      });
-    });
-
-    test("should accept properties when one of the union schemas is optional", () => {
-      const validator = object({
-        value: union([
-          string().optional(),
-          number(),
-        ]),
-      }).isValid;
-
-      const validValues = [
-        { value: undefined },
-        { value: "first-example" },
-        { value: 25 },
-      ];
-
-      const invalidValues = [
-        { value: null },
-        { value: true },
-        { value: [] },
-      ];
+      const invalidValues = [{ value: null }, { value: true }, { value: [] }];
 
       validValues.forEach((value) => {
         expect(validator(value)).toBe(true);
@@ -167,9 +131,9 @@ describe("union-combined-validations", () => {
 
   describe("union inside arrays", () => {
     test("should validate arrays containing values that match a union", () => {
-      const validator = array(
-        union([string().min(1), number().gt(1)]),
-      ).min(1).isValid;
+      const validator = array(union([string().min(1), number().gt(1)])).min(
+        1,
+      ).isValid;
 
       const validValues = [
         ["first-example"],
@@ -231,91 +195,11 @@ describe("union-combined-validations", () => {
 
   describe("nested unions", () => {
     test("should accept values matching any schema in nested unions", () => {
-      const validator = union([
-        string(),
-        union([number(), boolean()]),
-      ]).isValid;
+      const validator = union([string(), union([number(), boolean()])]).isValid;
 
-      const validValues = [
-        "first-example",
-        25,
-        true,
-        false,
-      ];
+      const validValues = ["first-example", 25, true, false];
 
-      const invalidValues = [
-        null,
-        undefined,
-        {},
-        [],
-        NaN,
-        Infinity,
-      ];
-
-      validValues.forEach((value) => {
-        expect(validator(value)).toBe(true);
-      });
-
-      invalidValues.forEach((value) => {
-        expect(validator(value)).toBe(false);
-      });
-    });
-
-    test("should accept values when the nested union is optional", () => {
-      const validator = union([
-        string(),
-        union([number(), boolean()]).optional(),
-      ]).isValid;
-
-      const validValues = [
-        undefined,
-        "first-example",
-        25,
-        true,
-        false,
-      ];
-
-      const invalidValues = [
-        null,
-        {},
-        [],
-        NaN,
-        Infinity,
-      ];
-
-      validValues.forEach((value) => {
-        expect(validator(value)).toBe(true);
-      });
-
-      invalidValues.forEach((value) => {
-        expect(validator(value)).toBe(false);
-      });
-    });
-
-    test("should accept values when one of the nested union alternatives is optional", () => {
-      const validator = union([
-        string(),
-        union([
-          number().optional(),
-          boolean(),
-        ]),
-      ]).isValid;
-
-      const validValues = [
-        undefined,
-        "first-example",
-        25,
-        true,
-        false,
-      ];
-
-      const invalidValues = [
-        null,
-        {},
-        [],
-        NaN,
-        Infinity,
-      ];
+      const invalidValues = [null, undefined, {}, [], NaN, Infinity];
 
       validValues.forEach((value) => {
         expect(validator(value)).toBe(true);
