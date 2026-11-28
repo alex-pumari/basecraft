@@ -1,10 +1,11 @@
-import { BaseSchema, OptionalSchema } from "@basecraft/types";
+import { BaseSchema, SchemaKind, OptionalSchema } from "@basecraft/types";
 
-export function createOptionalSchema<Type>(
-  schema: BaseSchema<Type>,
-): OptionalSchema<Type> {
+export function createOptionalSchema<Type, Kind extends SchemaKind>(
+  schema: BaseSchema<Type, Kind>,
+): OptionalSchema<Type, Kind> {
   return {
-    _kind: "OPTIONAL",
+    _kind: schema._kind,
+    _optional: true,
     isValid: (input: unknown): input is Type | undefined =>
       input === undefined || schema.isValid(input),
   };
