@@ -5,6 +5,7 @@ export * from "./infer-schema.type.js";
 export * from "./number-schema.type.js";
 export * from "./object-schema.type.js";
 export * from "./optional-schema.type.js";
+export * from "./non-optional-schema.type.js";
 export * from "./string-schema.type.js";
 export * from "./union-schema.type.js";
 export * from "./base-schema.type.js";
