@@ -7,6 +7,7 @@ import { passesAllRules } from "../../util/passes-all-rules.core.js";
 import { isFiniteNumber } from "../../util/is-finite-number.core.js";
 import { allowedValuesRule } from "../../util/allowed-values-rule.core.js";
 import { equalToRule } from "../../util/equal-to-rule.core.js";
+import { SchemaKind } from "../schema-kind.core.js";
 
 type NumberRule = (value: number) => boolean;
 
@@ -48,7 +49,7 @@ function createNumberSchema(rules: readonly NumberRule[] = []): NumberSchema {
     createNumberSchema(appendRule(rules, rule));
 
   const schema: NumberSchema = {
-    _kind: "NUMBER",
+    _kind: SchemaKind.NUMBER,
     isValid: (input: unknown): input is number =>
       isFiniteNumber(input) && passesAllRules(input, rules),
     int: () => createSchemaWithRule(integerRule()),

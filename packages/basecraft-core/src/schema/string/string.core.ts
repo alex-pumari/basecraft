@@ -7,6 +7,7 @@ import { emailRule } from "../../util/email-rule.core.js";
 import { allowedValuesRule } from "../../util/allowed-values-rule.core.js";
 import { maxLengthRule } from "../../util/max-length-rule.core.js";
 import { minLengthRule } from "../../util/min-length-rule.core.js";
+import { SchemaKind } from "../schema-kind.core.js";
 
 type StringRule = (value: string) => boolean;
 
@@ -19,7 +20,7 @@ function createStringSchema(rules: readonly StringRule[] = []): StringSchema {
     createStringSchema(appendRule(rules, rule));
 
   const schema: StringSchema = {
-    _kind: "STRING",
+    _kind: SchemaKind.STRING,
     isValid: (input: unknown): input is string =>
       isString(input) && passesAllRules(input, rules),
     contains: (substring) => createSchemaWithRule(containsRule(substring)),
