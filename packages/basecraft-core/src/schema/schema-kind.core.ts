@@ -1,3 +1,5 @@
+import type { SchemaKind as SchemaKindName } from "@basecraft/types";
+
 export const SchemaKind = {
   STRING: "STRING",
   NUMBER: "NUMBER",
@@ -5,6 +7,6 @@ export const SchemaKind = {
   OBJECT: "OBJECT",
   ARRAY: "ARRAY",
   UNION: "UNION",
-} as const;
+} as const satisfies Record<SchemaKindName, SchemaKindName>;
 
 export type SchemaKind = (typeof SchemaKind)[keyof typeof SchemaKind];
