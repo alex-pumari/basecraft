@@ -4,6 +4,7 @@ import { array } from "./array.core.js";
 import { number } from "../number/number.core.js";
 import { object } from "../object/object.core.js";
 import { boolean } from "../boolean/boolean.core.js";
+import { union } from "../union/union.core.js";
 
 describe("array-validations", () => {
   describe("array", () => {
@@ -56,6 +57,7 @@ describe("array-validations", () => {
         array(boolean()).isValid,
         array(array()).isValid,
         array(array(number())).isValid,
+        array(union([string(), number()])).isValid,
         array(object({ name: string() })).isValid,
       ];
 

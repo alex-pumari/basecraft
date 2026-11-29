@@ -1,10 +1,17 @@
-import { ArraySchema, InferSchema, BaseSchema } from "@basecraft/types";
+import {
+  ArraySchema,
+  BaseSchema,
+  InferSchema,
+  NonOptionalSchema,
+} from "@basecraft/types";
 import { createOptionalSchema } from "../create-optional-schema.core.js";
+import { isValidSchema } from "../is-valid-schema.core.js";
 import { isDeepEqual } from "../../util/is-deep-equal.core.js";
 import { appendRule } from "../../util/append-rule.core.js";
 import { passesAllRules } from "../../util/passes-all-rules.core.js";
 import { minLengthRule } from "../../util/min-length-rule.core.js";
 import { maxLengthRule } from "../../util/max-length-rule.core.js";
+import { SchemaKind } from "../schema-kind.core.js";
 
 type ArrayRule = (value: unknown[]) => boolean;
 
@@ -20,7 +27,7 @@ function createArraySchema<ItemType>(
     createArraySchema<ItemType>(itemSchema, appendRule(rules, rule));
 
   const schema: ArraySchema<ItemType> = {
-    _kind: "ARRAY",
+    _kind: SchemaKind.ARRAY,
     isValid: (input: unknown): input is ItemType[] =>
       Array.isArray(input) &&
       (itemSchema === undefined ||
@@ -36,11 +43,17 @@ function createArraySchema<ItemType>(
 }
 
 export function array(): ArraySchema<unknown>;
-export function array<ItemSchema extends BaseSchema<unknown>>(
+export function array<ItemSchema extends NonOptionalSchema>(
   itemSchema: ItemSchema,
 ): ArraySchema<InferSchema<ItemSchema>>;
-export function array<ItemSchema extends BaseSchema<unknown>>(
+export function array<ItemSchema extends NonOptionalSchema>(
   itemSchema?: ItemSchema,
 ) {
+  const hasInvalidItemSchema = !isValidSchema(itemSchema, { optional: false });
+
+  if (hasInvalidItemSchema) {
+    throw new TypeError();
+  }
+
   return createArraySchema<InferSchema<ItemSchema>>(itemSchema);
 }

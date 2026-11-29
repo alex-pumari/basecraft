@@ -161,36 +161,6 @@ describe("union-combined-validations", () => {
         expect(validator(value)).toBe(false);
       });
     });
-
-    test("should accept missing values in array items when the union is optional", () => {
-      const validator = array(
-        union([string(), number()]).optional(),
-      ).min(1).isValid;
-
-      const validValues = [
-        [undefined],
-        ["first-example"],
-        [25],
-        ["first-example", 25],
-      ];
-
-      const invalidValues = [
-        undefined,
-        [],
-        [null],
-        [true],
-        ["first-example", {}],
-        [25, false],
-      ];
-
-      validValues.forEach((value) => {
-        expect(validator(value)).toBe(true);
-      });
-
-      invalidValues.forEach((value) => {
-        expect(validator(value)).toBe(false);
-      });
-    });
   });
 
   describe("nested unions", () => {
