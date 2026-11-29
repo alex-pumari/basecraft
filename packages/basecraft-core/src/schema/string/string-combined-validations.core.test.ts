@@ -194,19 +194,67 @@ describe("string-combined-validations", () => {
     });
   });
 
-  describe("in and optional", () => {
-    const validator = string().in(["admin", "user"]).optional().isValid;
+  describe("equal and optional", () => {
+    const validator = string().equal("admin").optional().isValid;
 
-    test("should accept an optional value and strings included in the list", () => {
-      const validValues = [undefined, "admin", "user"];
+    test("should accept an optional value and the value equal to the target", () => {
+      const validValues = [undefined, "admin"];
 
       validValues.forEach((value) => {
         expect(validator(value)).toBe(true);
       });
     });
 
-    test("should reject invalid values and strings not included in the list", () => {
-      const invalidValues = [null, "guest"];
+    test("should reject invalid values and strings different from the target", () => {
+      const invalidValues = [null, "", "user", "ADMIN"];
+
+      invalidValues.forEach((value) => {
+        expect(validator(value)).toBe(false);
+      });
+    });
+  });
+
+  describe("equal and contains", () => {
+    const validator = string().equal("admin").contains("min").isValid;
+
+    test("should accept when the string satisfies both constraints", () => {
+      expect(validator("admin")).toBe(true);
+    });
+
+    test("should reject when the string violates at least one constraint", () => {
+      const invalidValues = ["user", "administrator", "adm", "min"];
+
+      invalidValues.forEach((value) => {
+        expect(validator(value)).toBe(false);
+      });
+    });
+  });
+
+  describe("equal with min length and max length", () => {
+    const validator = string().equal("admin").min(3).max(5).isValid;
+
+    test("should accept when the string satisfies all constraints", () => {
+      expect(validator("admin")).toBe(true);
+    });
+
+    test("should reject when the string violates at least one constraint", () => {
+      const invalidValues = ["user", "administrator", "adm"];
+
+      invalidValues.forEach((value) => {
+        expect(validator(value)).toBe(false);
+      });
+    });
+  });
+
+  describe("equal and email", () => {
+    const validator = string().equal("test@example.com").email().isValid;
+
+    test("should accept when the string matches the target and is a valid email", () => {
+      expect(validator("test@example.com")).toBe(true);
+    });
+
+    test("should reject when the string does not match the target", () => {
+      const invalidValues = ["user@example.com", "invalid-email", "test@"];
 
       invalidValues.forEach((value) => {
         expect(validator(value)).toBe(false);
