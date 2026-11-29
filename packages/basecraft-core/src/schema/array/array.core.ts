@@ -19,16 +19,16 @@ function containsRule(item: unknown): ArrayRule {
   return (value) => value.some((entry) => isDeepEqual(entry, item));
 }
 
-function createArraySchema<ItemType>(
+function createArraySchema<Item>(
   itemSchema: BaseSchema<unknown> | undefined,
   rules: readonly ArrayRule[] = [],
-): ArraySchema<ItemType> {
+): ArraySchema<Item> {
   const createSchemaWithRule = (rule: ArrayRule) =>
-    createArraySchema<ItemType>(itemSchema, appendRule(rules, rule));
+    createArraySchema<Item>(itemSchema, appendRule(rules, rule));
 
-  const schema: ArraySchema<ItemType> = {
+  const schema: ArraySchema<Item> = {
     _kind: SchemaKind.ARRAY,
-    isValid: (input: unknown): input is ItemType[] =>
+    isValid: (input: unknown): input is Item[] =>
       Array.isArray(input) &&
       (itemSchema === undefined ||
         input.every((item) => itemSchema.isValid(item))) &&
@@ -51,7 +51,7 @@ export function array<ItemSchema extends NonOptionalSchema>(
 ) {
   const hasInvalidItemSchema = !isValidSchema(itemSchema, { optional: false });
 
-  if (hasInvalidItemSchema) {
+  if (itemSchema !== undefined && hasInvalidItemSchema) {
     throw new TypeError();
   }
 
