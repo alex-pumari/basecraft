@@ -2,12 +2,10 @@ import { InferSchema, NonOptionalSchema, UnionSchema } from "@basecraft/types";
 import { createOptionalSchema } from "../create-optional-schema.core.js";
 import { SchemaKind } from "../schema-kind.core.js";
 
-export type UnionMemberSchema = NonOptionalSchema;
-
-export type UnionSchemas = readonly [
-  UnionMemberSchema,
-  UnionMemberSchema,
-  ...UnionMemberSchema[],
+type UnionSchemas = readonly [
+  NonOptionalSchema,
+  NonOptionalSchema,
+  ...NonOptionalSchema[],
 ];
 
 type InferUnionSchema<Schemas extends UnionSchemas> = InferSchema<

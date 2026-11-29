@@ -2,13 +2,13 @@ import { describe, expect, test } from "vitest";
 import { string } from "../string/string.core.js";
 import { number } from "../number/number.core.js";
 import { boolean } from "../boolean/boolean.core.js";
-import { union, UnionSchemas } from "./union.core.js";
+import { union } from "./union.core.js";
 
 describe("union-validations", () => {
   const validator = union([string(), number(), boolean()]).isValid;
 
   test("should validate values when a single schema is provided", () => {
-    const schema = union([string()] as unknown as UnionSchemas);
+    const schema = union([string()] as never);
 
     const validValues = ["hello", ""];
     const invalidValues = [123, true, null, undefined, {}, []];

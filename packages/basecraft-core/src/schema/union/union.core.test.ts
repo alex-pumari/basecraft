@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { string } from "../string/string.core.js";
-import { union, UnionSchemas } from "./union.core.js";
+import { union } from "./union.core.js";
 import { SchemaKind } from "../schema-kind.core.js";
 
 describe("union", () => {
@@ -35,9 +35,7 @@ describe("union", () => {
     ];
 
     invalidSchemas.forEach((schema) => {
-      expect(() =>
-        union([string(), schema] as unknown as UnionSchemas),
-      ).toThrow(TypeError);
+      expect(() => union([string(), schema] as never)).toThrow(TypeError);
     });
   });
 });
