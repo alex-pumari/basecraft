@@ -1,16 +1,13 @@
-import { OptionalSchema } from "./optional-schema.type.js";
+import { OptionalSchemaKeys } from "./optional-schema-keys.type.js";
 import { Schema } from "./schema.type.js";
-
-type OptionalKeys<ObjectType> = {
-  [Key in keyof ObjectType]-?: undefined extends ObjectType[Key] ? Key : never;
-}[keyof ObjectType];
+import { OptionalSchema } from "./optional-schema.type.js";
 
 export type Shape<ObjectType extends object> = {
-  [Key in Exclude<keyof ObjectType, OptionalKeys<ObjectType>>]-?: Schema<
+  [Key in Exclude<keyof ObjectType, OptionalSchemaKeys<ObjectType>>]-?: Schema<
     ObjectType[Key]
   >;
 } & {
-  [Key in OptionalKeys<ObjectType>]-?: OptionalSchema<
+  [Key in OptionalSchemaKeys<ObjectType>]-?: OptionalSchema<
     Exclude<ObjectType[Key], undefined>
   >;
 };
