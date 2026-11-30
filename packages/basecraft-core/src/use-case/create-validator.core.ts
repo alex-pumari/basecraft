@@ -1,8 +1,8 @@
-import { Shape } from "@basecraft/types";
+import { ObjectSchema, Shape } from "@basecraft/types";
 import { object } from "../schema/object/object.core.js";
 
-export function createValidator<ObjectType extends object>(
-  shape: Shape<ObjectType>,
-) {
-  return object(shape).strict();
+export function createValidator<Object extends object>(
+  shape: Shape<Object>,
+): ObjectSchema<Object> {
+  return object<Object>(shape).strict();
 }

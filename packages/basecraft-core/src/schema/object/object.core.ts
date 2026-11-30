@@ -1,7 +1,10 @@
-import { BaseSchema, ObjectSchema, Shape } from "@basecraft/types";
+import { ObjectSchema, Shape } from "@basecraft/types";
 import { createOptionalSchema } from "../create-optional-schema.core.js";
+import { isValidSchema } from "../is-valid-schema.core.js";
 import { passesAllRules } from "../../util/passes-all-rules.core.js";
 import { appendRule } from "../../util/append-rule.core.js";
+import { SchemaKind } from "../schema-kind.core.js";
+import { isObject } from "../../util/is-object.core.js";
 
 type ObjectRule = (value: Record<string, unknown>) => boolean;
 
@@ -18,30 +21,42 @@ function nonEmptyRule(keys: readonly string[]): ObjectRule {
   };
 }
 
-function createObjectSchema<ObjectType extends object>(
-  shape: Shape<ObjectType>,
+function createObjectSchema<Object extends object>(
+  shape: Shape<Object>,
   rules: readonly ObjectRule[] = [],
-): ObjectSchema<ObjectType> {
+): ObjectSchema<Object> {
+  if (!isObject(shape)) {
+    throw new TypeError();
+  }
+
   const keys = Object.keys(shape);
-  const fields = shape as unknown as Record<string, BaseSchema<unknown>>;
+
+  const shapeEntries = Object.entries(shape).map(([key, schema]) => {
+    if (!isValidSchema(schema)) {
+      throw new TypeError();
+    }
+
+    return [key, schema] as const;
+  });
 
   const createSchemaWithRule = (rule: ObjectRule) =>
     createObjectSchema(shape, appendRule(rules, rule));
 
-  const schema: ObjectSchema<ObjectType> = {
-    ...shape,
-    _kind: "OBJECT",
-    isValid: (input: unknown): input is ObjectType => {
-      if (typeof input !== "object" || input === null || Array.isArray(input)) {
+  const schema: ObjectSchema<Object> = {
+    _kind: SchemaKind.OBJECT,
+    shape,
+    isValid: (input: unknown): input is Object => {
+      if (!isObject(input)) {
         return false;
       }
 
-      const record = input as Record<string, unknown>;
-      const matchesShape = keys.every((key) =>
-        fields[key].isValid(record[key]),
+      const object = input as Record<string, unknown>;
+
+      const passesShapeValidation = shapeEntries.every(([key, schema]) =>
+        schema.isValid(object[key]),
       );
 
-      return matchesShape && passesAllRules(record, rules);
+      return passesShapeValidation && passesAllRules(object, rules);
     },
     strict: () => createSchemaWithRule(strictRule(keys)),
     nonEmpty: () => createSchemaWithRule(nonEmptyRule(keys)),
@@ -51,8 +66,8 @@ function createObjectSchema<ObjectType extends object>(
   return schema;
 }
 
-export function object<ObjectType extends object>(
-  shape: Shape<ObjectType>,
-): ObjectSchema<ObjectType> {
+export function object<Object extends object>(
+  shape: Shape<Object>,
+): ObjectSchema<Object> {
   return createObjectSchema(shape);
 }

@@ -23,7 +23,7 @@ export function createUseCase<
 >(
   options: UseCaseOptions<Dependencies, Request, Response, CustomError>,
 ): UseCase<Dependencies, Request, Response, CustomError> {
-  const requestValidator = createValidator(options.requestShape);
+  const requestValidator = createValidator<Request>(options.requestShape);
 
   const roleAuthRequired = options.allowedRoles !== undefined;
   const authRequired = options.authRequired || roleAuthRequired;
