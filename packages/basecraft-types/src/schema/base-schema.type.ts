@@ -1,5 +1,11 @@
 export type SchemaKind =
-  "STRING" | "NUMBER" | "BOOLEAN" | "ARRAY" | "OBJECT" | "UNION";
+  | "STRING"
+  | "NUMBER"
+  | "BOOLEAN"
+  | "ARRAY"
+  | "OBJECT"
+  | "UNION"
+  | "LITERAL";
 
 export interface BaseSchema<Type, Kind extends SchemaKind = SchemaKind> {
   readonly _kind: Kind;
@@ -13,4 +19,5 @@ export namespace SchemaKind {
   export type Array = "ARRAY";
   export type Object = "OBJECT";
   export type Union = "UNION";
+  export type Literal = "LITERAL";
 }
