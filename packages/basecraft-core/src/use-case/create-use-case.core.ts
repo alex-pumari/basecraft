@@ -13,7 +13,7 @@ import {
   UnexpectedError,
 } from "@basecraft/errors";
 import { userHasRole } from "./user-has-role.core.js";
-import { createValidator } from "./create-validator.core.js";
+import { createRequestValidator } from "./create-request-validator.core.js";
 
 export function createUseCase<
   Dependencies extends UseCaseDependencies,
@@ -23,7 +23,9 @@ export function createUseCase<
 >(
   options: UseCaseOptions<Dependencies, Request, Response, CustomError>,
 ): UseCase<Dependencies, Request, Response, CustomError> {
-  const requestValidator = createValidator<Request>(options.requestShape);
+  const requestValidator = createRequestValidator<Request>(
+    options.requestShape,
+  );
 
   const roleAuthRequired = options.allowedRoles !== undefined;
   const authRequired = options.authRequired || roleAuthRequired;

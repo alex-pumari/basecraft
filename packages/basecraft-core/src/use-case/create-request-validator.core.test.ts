@@ -1,11 +1,11 @@
 import { describe, expect, test } from "vitest";
-import { createValidator } from "./create-validator.core.js";
+import { createRequestValidator } from "./create-request-validator.core.js";
 import { string } from "../schema/string/string.core.js";
 
-describe("create-validator", () => {
+describe("create-request-validator", () => {
   describe("validation method", () => {
     test("should approve a value that matches the shape", () => {
-      const validator = createValidator({
+      const validator = createRequestValidator({
         name: string(),
       });
 
@@ -19,7 +19,7 @@ describe("create-validator", () => {
     });
 
     test("should reject a value with missing required fields", () => {
-      const validator = createValidator({
+      const validator = createRequestValidator({
         name: string(),
       });
 
@@ -31,7 +31,7 @@ describe("create-validator", () => {
     });
 
     test("should reject a value with invalid field types", () => {
-      const validator = createValidator({
+      const validator = createRequestValidator({
         name: string(),
       });
 
@@ -45,7 +45,7 @@ describe("create-validator", () => {
     });
 
     test("should reject a value with additional fields", () => {
-      const validator = createValidator({
+      const validator = createRequestValidator({
         name: string(),
       });
 
@@ -60,7 +60,7 @@ describe("create-validator", () => {
     });
 
     test("should reject non-object values", () => {
-      const validator = createValidator({
+      const validator = createRequestValidator({
         name: string(),
       });
 
@@ -89,7 +89,7 @@ describe("create-validator", () => {
     });
 
     test("should approve an empty object when the shape is empty", () => {
-      const validator = createValidator({});
+      const validator = createRequestValidator({});
 
       const value = {};
 
@@ -99,7 +99,7 @@ describe("create-validator", () => {
     });
 
     test("should reject a value with additional fields when the shape is empty", () => {
-      const validator = createValidator({});
+      const validator = createRequestValidator({});
 
       const value = {
         name: "juan",
