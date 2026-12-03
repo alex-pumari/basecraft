@@ -8,7 +8,7 @@ describe("literal-validations", () => {
       { literal: 42, value: 42 },
       { literal: true, value: true },
       { literal: 0, value: -0 },
-      { literal: -0, value: 0 }, //TODO: equal number, y is equal (son dos files q lo usan)
+      { literal: -0, value: 0 },
     ];
 
     validCases.forEach(({ literal: configuredLiteral, value }) => {
