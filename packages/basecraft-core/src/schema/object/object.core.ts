@@ -1,4 +1,4 @@
-import { ObjectSchema, Shape } from "@basecraft/types";
+import { BaseSchema, InferShape, ObjectSchema } from "@basecraft/types";
 import { createOptionalSchema } from "../create-optional-schema.core.js";
 import { isValidSchema } from "../is-valid-schema.core.js";
 import { passesAllRules } from "../../util/passes-all-rules.core.js";
@@ -6,9 +6,11 @@ import { appendRule } from "../../util/append-rule.core.js";
 import { SchemaKind } from "../schema-kind.core.js";
 import { isObject } from "../../util/is-object.core.js";
 
+type UnknownShape = Record<string, BaseSchema<unknown>>;
+type ObjectShape<Object extends object> = ObjectSchema<Object>["shape"];
 type ObjectRule = (value: Record<string, unknown>) => boolean;
 
-function strictRule(keys: readonly string[]): ObjectRule {
+function strictRule(keys: readonly string[]): ObjectRule { //Mover las rules aparte
   return (value) => Object.keys(value).every((key) => keys.includes(key));
 }
 
@@ -22,7 +24,7 @@ function nonEmptyRule(keys: readonly string[]): ObjectRule {
 }
 
 function createObjectSchema<Object extends object>(
-  shape: Shape<Object>,
+  shape: UnknownShape,
   rules: readonly ObjectRule[] = [],
 ): ObjectSchema<Object> {
   if (!isObject(shape)) {
@@ -40,11 +42,11 @@ function createObjectSchema<Object extends object>(
   });
 
   const createSchemaWithRule = (rule: ObjectRule) =>
-    createObjectSchema(shape, appendRule(rules, rule));
+    createObjectSchema<Object>(shape, appendRule(rules, rule));
 
   const schema: ObjectSchema<Object> = {
     _kind: SchemaKind.OBJECT,
-    shape,
+    shape: shape as ObjectShape<Object>,
     isValid: (input: unknown): input is Object => {
       if (!isObject(input)) {
         return false;
@@ -66,8 +68,8 @@ function createObjectSchema<Object extends object>(
   return schema;
 }
 
-export function object<Object extends object>(
-  shape: Shape<Object>,
-): ObjectSchema<Object> {
-  return createObjectSchema(shape);
+export function object<const CustomShape extends UnknownShape>(
+  shape: CustomShape,
+): ObjectSchema<InferShape<CustomShape>> {
+  return createObjectSchema<InferShape<CustomShape>>(shape);
 }
