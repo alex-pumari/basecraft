@@ -5,7 +5,6 @@ import { countDecimalPlaces } from "../../util/count-decimal-places.core.js";
 import { appendRule } from "../../util/append-rule.core.js";
 import { passesAllRules } from "../../util/passes-all-rules.core.js";
 import { isFiniteNumber } from "../../util/is-finite-number.core.js";
-import { allowedValuesRule } from "../../util/allowed-values-rule.core.js";
 import { equalToRule } from "../../util/equal-to-rule.core.js";
 import { SchemaKind } from "../schema-kind.core.js";
 
@@ -57,7 +56,6 @@ function createNumberSchema(rules: readonly NumberRule[] = []): NumberSchema {
     negative: () => createSchemaWithRule(negativeRule()),
     decimal: (places) => createSchemaWithRule(decimalPlacesRule(places)),
     equal: (target) => createSchemaWithRule(equalToRule(target)),
-    in: (values) => createSchemaWithRule(allowedValuesRule(values)),
     gt: (target) => createSchemaWithRule(greaterThanRule(target)),
     gte: (target) => createSchemaWithRule(greaterThanOrEqualRule(target)),
     lt: (target) => createSchemaWithRule(lessThanRule(target)),

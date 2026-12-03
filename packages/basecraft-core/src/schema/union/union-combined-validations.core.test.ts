@@ -4,6 +4,7 @@ import { array } from "../array/array.core.js";
 import { number } from "../number/number.core.js";
 import { object } from "../object/object.core.js";
 import { boolean } from "../boolean/boolean.core.js";
+import { literal } from "../literal/literal.core.js";
 import { union } from "./union.core.js";
 
 describe("union-combined-validations", () => {
@@ -255,11 +256,11 @@ describe("union-combined-validations", () => {
       const validator = array(
         union([
           object({
-            type: string().in(["exercise"]),
+            type: literal("exercise"),
             requirements: array(string()).min(1),
           }).strict(),
           object({
-            type: string().in(["rest"]),
+            type: literal("rest"),
             durationSeconds: number().gt(5),
           }),
         ]),
