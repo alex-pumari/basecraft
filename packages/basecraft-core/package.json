@@ -1,6 +1,7 @@
 {
   "name": "@basecraft/core",
   "version": "3.0.0",
+  "license": "MIT",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",

@@ -1,6 +1,7 @@
 {
   "name": "@basecraft/types",
   "version": "4.0.0",
+  "license": "MIT",
   "type": "module",
   "types": "./dist/index.d.ts",
   "files": [
