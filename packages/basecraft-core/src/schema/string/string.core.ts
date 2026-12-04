@@ -8,12 +8,8 @@ import { maxLengthRule } from "../../util/max-length-rule.core.js";
 import { minLengthRule } from "../../util/min-length-rule.core.js";
 import { equalToRule } from "../../util/equal-to-rule.core.js";
 import { SchemaKind } from "../schema-kind.core.js";
-
-type StringRule = (value: string) => boolean;
-
-function containsRule(substring: string): StringRule {
-  return (value) => value.includes(substring);
-}
+import { containsRule } from "./rule/contains-rule.core.js";
+import type { StringRule } from "./rule/string-rule.core.js";
 
 function createStringSchema(rules: readonly StringRule[] = []): StringSchema {
   const createSchemaWithRule = (rule: StringRule) =>
