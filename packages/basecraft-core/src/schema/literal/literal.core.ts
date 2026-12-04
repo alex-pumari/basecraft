@@ -17,8 +17,7 @@ export function literal<const Value extends Primitive>(
 
   const schema: LiteralSchema<Value> = {
     _kind: SchemaKind.LITERAL,
-    isValid: (input: unknown): input is Value =>
-      input === value || (isNumber(input) && isNumber(value) && Number.isNaN(input) && Number.isNaN(value)), //TODO
+    isValid: (input: unknown): input is Value => input === value,
     optional: () => createOptionalSchema(schema),
   };
 
