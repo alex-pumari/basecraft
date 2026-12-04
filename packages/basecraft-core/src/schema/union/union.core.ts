@@ -1,6 +1,6 @@
 import { InferSchema, NonOptionalSchema, UnionSchema } from "@basecraft/types";
 import { createOptionalSchema } from "../create-optional-schema.core.js";
-import { isValidSchema } from "../is-valid-schema.core.js";
+import { isSchema } from "../../util/is-schema.core.js";
 import { SchemaKind } from "../schema-kind.core.js";
 
 type UnionSchemas = readonly [
@@ -23,7 +23,7 @@ export function union<Schemas extends UnionSchemas>(
   }
 
   schemas.forEach((schema) => {
-    if (!isValidSchema(schema, { optional: false })) {
+    if (!isSchema(schema, { optional: false })) {
       throw new TypeError();
     }
   });

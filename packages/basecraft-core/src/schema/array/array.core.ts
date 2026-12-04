@@ -5,7 +5,7 @@ import {
   NonOptionalSchema,
 } from "@basecraft/types";
 import { createOptionalSchema } from "../create-optional-schema.core.js";
-import { isValidSchema } from "../is-valid-schema.core.js";
+import { isSchema } from "../../util/is-schema.core.js";
 import { appendRule } from "../../util/append-rule.core.js";
 import { passesAllRules } from "../../util/passes-all-rules.core.js";
 import { minLengthRule } from "../../util/min-length-rule.core.js";
@@ -44,7 +44,7 @@ export function array<ItemSchema extends NonOptionalSchema>(
 export function array<ItemSchema extends NonOptionalSchema>(
   itemSchema?: ItemSchema,
 ) {
-  const hasInvalidItemSchema = !isValidSchema(itemSchema, { optional: false });
+  const hasInvalidItemSchema = !isSchema(itemSchema, { optional: false });
 
   if (itemSchema !== undefined && hasInvalidItemSchema) {
     throw new TypeError();

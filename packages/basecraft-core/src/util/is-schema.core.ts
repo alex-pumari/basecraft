@@ -1,14 +1,14 @@
 import { BaseSchema } from "@basecraft/types";
 import { isObject } from "../util/is-object.core.js";
-import { SchemaKind } from "./schema-kind.core.js";
+import { SchemaKind } from "../schema/schema-kind.core.js";
 
-export type IsValidSchemaOptions = {
+export type IsSchemaOptions = {
   optional?: boolean;
 };
 
-export function isValidSchema(
+export function isSchema(
   input: unknown,
-  options: IsValidSchemaOptions = {},
+  options: IsSchemaOptions = {},
 ): input is BaseSchema<unknown> {
   if (!isObject(input)) {
     return false;
@@ -38,7 +38,7 @@ export function isValidSchema(
     const nestedSchemas = Object.values(input.shape);
 
     const hasOnlyValidNestedSchemas = nestedSchemas.every((nestedSchema) =>
-      isValidSchema(nestedSchema),
+      isSchema(nestedSchema),
     );
 
     if (!hasOnlyValidNestedSchemas) {

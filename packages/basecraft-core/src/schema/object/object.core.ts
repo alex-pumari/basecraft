@@ -1,6 +1,6 @@
 import { BaseSchema, InferShape, ObjectSchema } from "@basecraft/types";
 import { createOptionalSchema } from "../create-optional-schema.core.js";
-import { isValidSchema } from "../is-valid-schema.core.js";
+import { isSchema } from "../../util/is-schema.core.js";
 import { passesAllRules } from "../../util/passes-all-rules.core.js";
 import { appendRule } from "../../util/append-rule.core.js";
 import { SchemaKind } from "../schema-kind.core.js";
@@ -23,7 +23,7 @@ function createObjectSchema<Object extends object>(
   const keys = Object.keys(shape);
 
   const shapeEntries = Object.entries(shape).map(([key, schema]) => {
-    if (!isValidSchema(schema)) {
+    if (!isSchema(schema)) {
       throw new TypeError();
     }
 

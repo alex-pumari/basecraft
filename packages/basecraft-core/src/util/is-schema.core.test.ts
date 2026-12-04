@@ -1,31 +1,31 @@
 import { describe, expect, test } from "vitest";
-import { string } from "./string/string.core.js";
-import { isValidSchema } from "./is-valid-schema.core.js";
-import { SchemaKind } from "./schema-kind.core.js";
+import { string } from "../schema/string/string.core.js";
+import { isSchema } from "./is-schema.core.js";
+import { SchemaKind } from "../schema/schema-kind.core.js";
 
 describe("is-valid-schema", () => {
   test("should accept a schema with a validation method", () => {
-    expect(isValidSchema(string())).toBe(true);
+    expect(isSchema(string())).toBe(true);
   });
 
   test("should accept an optional schema when optionality is not constrained", () => {
-    expect(isValidSchema(string().optional())).toBe(true);
+    expect(isSchema(string().optional())).toBe(true);
   });
 
   test("should accept an optional schema when it should be optional", () => {
-    expect(isValidSchema(string().optional(), { optional: true })).toBe(true);
+    expect(isSchema(string().optional(), { optional: true })).toBe(true);
   });
 
   test("should reject a required schema when it should be optional", () => {
-    expect(isValidSchema(string(), { optional: true })).toBe(false);
+    expect(isSchema(string(), { optional: true })).toBe(false);
   });
 
   test("should accept a required schema when it should not be optional", () => {
-    expect(isValidSchema(string(), { optional: false })).toBe(true);
+    expect(isSchema(string(), { optional: false })).toBe(true);
   });
 
   test("should reject an optional schema when it should not be optional", () => {
-    expect(isValidSchema(string().optional(), { optional: false })).toBe(false);
+    expect(isSchema(string().optional(), { optional: false })).toBe(false);
   });
 
   test("should reject values without a validation method", () => {
@@ -42,7 +42,7 @@ describe("is-valid-schema", () => {
     ];
 
     invalidSchemas.forEach((schema) => {
-      expect(isValidSchema(schema)).toBe(false);
+      expect(isSchema(schema)).toBe(false);
     });
   });
 });
