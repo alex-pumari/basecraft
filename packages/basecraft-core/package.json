@@ -1,6 +1,6 @@
 {
   "name": "@basecraft/core",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "license": "MIT",
   "type": "module",
   "main": "dist/index.js",
@@ -20,7 +20,7 @@
   },
   "dependencies": {
     "@basecraft/errors": "1.0.0",
-    "@basecraft/types": "4.0.0"
+    "@basecraft/types": "5.0.0"
   },
   "devDependencies": {
     "typescript": "^7.0.2",
