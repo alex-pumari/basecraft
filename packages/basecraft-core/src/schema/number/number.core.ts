@@ -1,47 +1,19 @@
 import { NumberSchema } from "@basecraft/types";
 import { createOptionalSchema } from "../create-optional-schema.core.js";
-import { normalizePlaces } from "../../util/normalize-places.core.js";
-import { countDecimalPlaces } from "../../util/count-decimal-places.core.js";
 import { appendRule } from "../../util/append-rule.core.js";
 import { passesAllRules } from "../../util/passes-all-rules.core.js";
 import { isFiniteNumber } from "../../util/is-finite-number.core.js";
 import { equalToRule } from "../../util/equal-to-rule.core.js";
 import { SchemaKind } from "../schema-kind.core.js";
-
-type NumberRule = (value: number) => boolean;
-
-function integerRule(): NumberRule {
-  return (value) => Number.isInteger(value);
-}
-
-function positiveRule(): NumberRule {
-  return (value) => value > 0;
-}
-
-function negativeRule(): NumberRule {
-  return (value) => value < 0;
-}
-
-function decimalPlacesRule(places: number): NumberRule {
-  const maxPlaces = normalizePlaces(places);
-  return (value) => countDecimalPlaces(value) <= maxPlaces;
-}
-
-function greaterThanRule(target: number): NumberRule {
-  return (value) => value > target;
-}
-
-function greaterThanOrEqualRule(target: number): NumberRule {
-  return (value) => value >= target;
-}
-
-function lessThanRule(target: number): NumberRule {
-  return (value) => value < target;
-}
-
-function lessThanOrEqualRule(target: number): NumberRule {
-  return (value) => value <= target;
-}
+import { integerRule } from "./rule/integer-rule.core.js";
+import { positiveRule } from "./rule/positive-rule.core.js";
+import { negativeRule } from "./rule/negative-rule.core.js";
+import { decimalPlacesRule } from "./rule/decimal-places-rule.core.js";
+import { greaterThanRule } from "./rule/greater-than-rule.core.js";
+import { lessThanRule } from "./rule/less-than-rule.core.js";
+import { lessThanOrEqualRule } from "./rule/less-than-or-equal-rule.core.js";
+import { greaterThanOrEqualRule } from "./rule/greater-than-or-equal-rule.core.js";
+import type { NumberRule } from "./rule/number-rule.core.js";
 
 function createNumberSchema(rules: readonly NumberRule[] = []): NumberSchema {
   const createSchemaWithRule = (rule: NumberRule) =>
