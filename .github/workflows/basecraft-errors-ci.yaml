@@ -24,6 +24,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Check format
+        run: npm run check:format --workspace=@basecraft/errors
+
       # - run: npm run check:code --workspace=@basecraft/errors TODO: typescript-eslint + typescript
 
       - name: Check types

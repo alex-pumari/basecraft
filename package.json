@@ -14,6 +14,9 @@
     "clean": "npm run clean --ws",
     "test": "npm run test --ws --if-present",
     "check:types": "npm run check:types --ws",
-    "check:format": "npm run check:format --ws"
+    "check:format": "npm run check:format --ws",
+    "check:code": "npm run check:code --ws",
+    "fix:format": "npm run fix:format --ws",
+    "fix:code": "npm run fix:code --ws"
   }
 }
