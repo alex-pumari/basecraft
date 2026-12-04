@@ -6,18 +6,13 @@ import {
 } from "@basecraft/types";
 import { createOptionalSchema } from "../create-optional-schema.core.js";
 import { isValidSchema } from "../is-valid-schema.core.js";
-import { isDeepEqual } from "../../util/is-deep-equal.core.js";
 import { appendRule } from "../../util/append-rule.core.js";
 import { passesAllRules } from "../../util/passes-all-rules.core.js";
 import { minLengthRule } from "../../util/min-length-rule.core.js";
 import { maxLengthRule } from "../../util/max-length-rule.core.js";
 import { SchemaKind } from "../schema-kind.core.js";
-
-type ArrayRule = (value: unknown[]) => boolean;
-
-function containsRule(item: unknown): ArrayRule {
-  return (value) => value.some((entry) => isDeepEqual(entry, item));
-}
+import { containsRule } from "./rule/contains-rule.core.js";
+import type { ArrayRule } from "./rule/array-rule.core.js";
 
 function createArraySchema<Item>(
   itemSchema: BaseSchema<unknown> | undefined,
