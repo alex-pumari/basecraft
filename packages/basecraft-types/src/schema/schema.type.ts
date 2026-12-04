@@ -4,41 +4,11 @@ import { BooleanSchema } from "./boolean-schema.type.js";
 import { NumberSchema } from "./number-schema.type.js";
 import { ObjectSchema } from "./object-schema.type.js";
 import { UnionSchema } from "./union-schema.type.js";
-import { LiteralSchema, Primitive } from "./literal-schema.type.js";
+import { IsUnion } from "../util/is-union.type.js";
+import { IsLiteral } from "../util/is-literal.type.js";
+import { IsLiteralUnion } from "../util/is-literal-union.type.js";
 import { NormalizedShapeObject } from "./normalized-shape-object.type.js";
-
-type IsUnion<//TODO: sacar todos los utils a archivos apartes y agregar tests de tipos en __test__
-  CandidateType,
-  WholeType = CandidateType,
-> = CandidateType extends unknown
-  ? [WholeType] extends [CandidateType]
-    ? false
-    : true
-  : never;
-
-type IsLiteral<Type> = [Type] extends [string]
-  ? string extends Type
-    ? false
-    : true
-  : [Type] extends [number]
-    ? number extends Type
-      ? false
-      : true
-    : [Type] extends [boolean]
-      ? boolean extends Type
-        ? false
-        : true
-      : false;
-
-type AreAllLiterals<Type> = Type extends unknown
-  ? IsLiteral<Type>
-  : never;
-
-type IsLiteralUnion<Type> = [Type] extends [Primitive]
-  ? false extends AreAllLiterals<Type>
-    ? false
-    : true
-  : false;
+import { LiteralSchema, Primitive } from "./literal-schema.type.js";
 
 export type Schema<Type> = undefined extends Type
   ? never
