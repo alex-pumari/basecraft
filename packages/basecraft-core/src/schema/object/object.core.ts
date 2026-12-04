@@ -5,24 +5,13 @@ import { passesAllRules } from "../../util/passes-all-rules.core.js";
 import { appendRule } from "../../util/append-rule.core.js";
 import { SchemaKind } from "../schema-kind.core.js";
 import { isObject } from "../../util/is-object.core.js";
+import { strictRule } from "./rule/strict-rule.core.js";
+import { nonEmptyRule } from "./rule/non-empty-rule.core.js";
+import type { ObjectRule } from "./rule/object-rule.core.js";
 
 type UnknownShape = Record<string, BaseSchema<unknown>>;
 type ObjectShape<Object extends object> = ObjectSchema<Object>["shape"];
-type ObjectRule = (value: Record<string, unknown>) => boolean;
-
-function strictRule(keys: readonly string[]): ObjectRule { //Mover las rules aparte
-  return (value) => Object.keys(value).every((key) => keys.includes(key));
-}
-
-function nonEmptyRule(keys: readonly string[]): ObjectRule {
-  return (value) => {
-    const allObjectKeys = Object.keys(value);
-    const relevantKeys = keys.length > 0 ? keys : allObjectKeys;
-
-    return relevantKeys.some((key) => value[key] !== undefined);
-  };
-}
-
+//TODO: faltan con array, boolean, number, string, entre otros esquemas de core 
 function createObjectSchema<Object extends object>(
   shape: UnknownShape,
   rules: readonly ObjectRule[] = [],
