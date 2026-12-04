@@ -22,8 +22,7 @@ export function isValidSchema(
 
   const isOptionalSchema = input._optional === true;
   const doesOptionalConstraintMatch =
-    options.optional === undefined ||
-    options.optional === isOptionalSchema;
+    options.optional === undefined || options.optional === isOptionalSchema;
 
   if (!doesOptionalConstraintMatch) {
     return false;

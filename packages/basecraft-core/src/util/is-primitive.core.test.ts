@@ -11,11 +11,7 @@ describe("is-primitive", () => {
   });
 
   test("should reject big integers, symbols and undefined values", () => {
-    const invalidInputs = [
-      BigInt(42),
-      Symbol("identifier"),
-      undefined,
-    ];
+    const invalidInputs = [BigInt(42), Symbol("identifier"), undefined];
 
     invalidInputs.forEach((input) => {
       expect(isPrimitive(input)).toBe(false);
@@ -23,12 +19,7 @@ describe("is-primitive", () => {
   });
 
   test("should reject null values, objects, arrays and functions", () => {
-    const invalidInputs = [
-      null,
-      {},
-      [],
-      () => {},
-    ];
+    const invalidInputs = [null, {}, [], () => {}];
 
     invalidInputs.forEach((input) => {
       expect(isPrimitive(input)).toBe(false);

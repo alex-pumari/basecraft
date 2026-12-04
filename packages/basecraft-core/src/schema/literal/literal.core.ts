@@ -8,10 +8,7 @@ import { isFiniteNumber } from "../../util/is-finite-number.core.js";
 export function literal<const Value extends Primitive>(
   value: Value,
 ): LiteralSchema<Value> {
-  if (
-    !isPrimitive(value) ||
-    (isNumber(value) && !isFiniteNumber(value))
-  ) {
+  if (!isPrimitive(value) || (isNumber(value) && !isFiniteNumber(value))) {
     throw new TypeError();
   }
 

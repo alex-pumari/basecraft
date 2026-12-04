@@ -11,7 +11,7 @@ import type { ObjectRule } from "./rule/object-rule.core.js";
 
 type UnknownShape = Record<string, BaseSchema<unknown>>;
 type ObjectShape<Object extends object> = ObjectSchema<Object>["shape"];
-//TODO: faltan con array, boolean, number, string, entre otros esquemas de core 
+
 function createObjectSchema<Object extends object>(
   shape: UnknownShape,
   rules: readonly ObjectRule[] = [],
